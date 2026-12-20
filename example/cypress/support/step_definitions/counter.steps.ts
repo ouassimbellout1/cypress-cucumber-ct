@@ -1,8 +1,7 @@
 import { Given, Then, When } from '@badeball/cypress-cucumber-preprocessor';
-import '../../../dist/components/counter-component';
 
 Given('the counter component is mounted', () => {
-  cy.mount(document.createElement('counter-component'));
+  cy.mount('<counter-component></counter-component>');
 });
 
 When('I increment the counter', () => {

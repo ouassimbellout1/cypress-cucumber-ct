@@ -5,6 +5,11 @@ export const config: Config = {
   srcDir: 'src',
   outputTargets: [
     {
+      type: 'dist',
+      dir: 'dist/library',
+      esmLoaderPath: '../../loader',
+    },
+    {
       type: 'dist-custom-elements',
       dir: 'dist/components',
       customElementsExportBehavior: 'auto-define-custom-elements',

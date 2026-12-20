@@ -1,14 +1,17 @@
-Cypress.Commands.add('mount', (component: HTMLElement) => {
+import { defineCustomElements } from '../../loader';
+
+defineCustomElements();
+
+Cypress.Commands.add('mount', (html: string) => {
   return cy.get('[data-cy-root]').then(($root) => {
-    $root[0]?.append(component);
-    return cy.wrap(component);
+    $root[0]!.innerHTML = html;
   });
 });
 
 declare global {
   namespace Cypress {
     interface Chainable {
-      mount(component: HTMLElement): Cypress.Chainable<JQuery<HTMLElement>>;
+      mount(component: string): Cypress.Chainable<void>;
     }
   }
 }
