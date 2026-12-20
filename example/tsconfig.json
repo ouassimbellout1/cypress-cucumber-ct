@@ -12,7 +12,8 @@
     "experimentalDecorators": true,
     "useDefineForClassFields": false,
     "strict": true,
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "types": ["cypress"]
   },
-  "include": ["src"]
+  "include": ["src", "cypress/**/*.ts", "cypress.config.ts", "stencil.config.ts"]
 }
