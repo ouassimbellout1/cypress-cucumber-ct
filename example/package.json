@@ -1,0 +1,18 @@
+{
+  "name": "cypress-cucumber-vite-component-testing-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:component": "cypress run --component",
+    "open:component": "cypress open --component"
+  },
+  "devDependencies": {
+    "@badeball/cypress-cucumber-preprocessor": "^28.0.1",
+    "cypress": "^16.6.0",
+    "cypress-cucumber-vite-component-testing": "file:..",
+    "esbuild": "^0.28.2",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "vite": "^8.4.4"
+  }
+}
