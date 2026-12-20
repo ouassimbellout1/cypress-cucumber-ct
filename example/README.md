@@ -1,9 +1,9 @@
 # Cypress example
 
 This example imports the package from its parent directory with `file:..` and
-mounts a React counter component from a Cucumber feature.
+mounts a custom-element counter component from a Cucumber feature.
 
 ```sh
-npm install
+npm install --install-links
 npm run test:component
 ```

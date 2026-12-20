@@ -1,22 +1,12 @@
-import React from 'react';
 import { Given, Then, When } from '@badeball/cypress-cucumber-preprocessor';
+import { CounterComponent } from '../../component/counter';
 
-function Counter() {
-  const [count, setCount] = React.useState(0);
-  return React.createElement(
-    'section',
-    null,
-    React.createElement('p', { 'aria-live': 'polite' }, `Count: ${count}`),
-    React.createElement(
-      'button',
-      { type: 'button', onClick: () => setCount((value) => value + 1) },
-      'Increment',
-    ),
-  );
+if (!customElements.get('counter-component')) {
+  customElements.define('counter-component', CounterComponent);
 }
 
 Given('the counter component is mounted', () => {
-  cy.mount(React.createElement(Counter));
+  cy.mount(document.createElement('counter-component'));
 });
 
 When('I increment the counter', () => {
