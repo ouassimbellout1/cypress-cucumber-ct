@@ -1,9 +1,10 @@
 # Cypress example
 
 This example imports the package from its parent directory with `file:..` and
-mounts a custom-element counter component from a Cucumber feature.
+tests a Stencil counter component compiled as a custom element.
 
 ```sh
+npm --prefix .. install
 npm install --install-links
 npm run test:component
 ```
