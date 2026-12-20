@@ -2,6 +2,8 @@
   "name": "cypress-cucumber-vite-component-testing-example",
   "private": true,
   "type": "module",
+  "main": "dist/library/index.cjs.js",
+  "collection": "dist/library/collection/collection-manifest.json",
   "scripts": {
     "build:components": "stencil build",
     "test:component": "npm run build:components && cypress run --component",

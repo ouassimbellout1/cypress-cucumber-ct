@@ -15,5 +15,5 @@
     "skipLibCheck": true,
     "types": ["cypress"]
   },
-  "include": ["src", "cypress/**/*.ts", "cypress.config.ts", "stencil.config.ts"]
+  "include": ["src", "cypress/**/*.ts", "cypress.config.ts"]
 }
