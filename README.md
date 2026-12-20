@@ -77,6 +77,10 @@ The `specPattern` above is an example; adjust it to the location of the project'
 feature files. In this repository, component features are stored under
 `cypress/components/features/**/*.feature`.
 
+## Examples
+
+The Stencil example is in [`example/`](./example/). Additional Cucumber component examples cover [React](./examples/react/), [Vue](./examples/vue/), and [Svelte](./examples/svelte/) using Cypress's framework mount adapters and Vite plugins. Cypress currently labels its Svelte component support as alpha.
+
 ## API
 
 ### `createCucumberFeaturePlugin(config)`
