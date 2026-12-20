@@ -23,6 +23,9 @@ export default defineConfig({
       return config;
     },
     devServer: {
+      // Cypress 16's Vite config type requires a supported framework value.
+      // The example mounts a Stencil custom element with its own cy.mount command.
+      framework: 'react',
       bundler: 'vite',
       viteConfig: async () => {
         if (!cucumberConfig) {
