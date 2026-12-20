@@ -6,8 +6,8 @@
   "collection": "dist/library/collection/collection-manifest.json",
   "scripts": {
     "build:components": "stencil build",
-    "test:component": "npm run build:components && cypress run --component",
-    "open:component": "npm run build:components && cypress open --component"
+    "test:component": "npm run build:components && cypress run --component --browser chrome",
+    "open:component": "npm run build:components && cypress open --component --browser chrome"
   },
   "devDependencies": {
     "@badeball/cypress-cucumber-preprocessor": "^28.0.1",

@@ -1,5 +1,9 @@
 import { defineConfig } from 'cypress';
-import { defineConfig as defineViteConfig } from 'vite';
+import {
+  createLogger,
+  defineConfig as defineViteConfig,
+  type LogOptions,
+} from 'vite';
 import {
   addCucumberPreprocessorPlugin,
   afterRunHandler,
@@ -7,6 +11,20 @@ import {
 import { createCucumberFeaturePlugin } from 'cypress-cucumber-vite-component-testing';
 
 let cucumberConfig: Cypress.PluginConfigOptions | undefined;
+const componentViteLogger = createLogger();
+const originalViteWarn = componentViteLogger.warn.bind(componentViteLogger);
+
+componentViteLogger.warn = (message: string, options?: LogOptions): void => {
+  if (
+    message.includes(
+      'cypress-cucumber-preprocessor: Unable to find source mapping URL within the response.',
+    )
+  ) {
+    return;
+  }
+
+  originalViteWarn(message, options);
+};
 
 export default defineConfig({
   component: {
@@ -30,6 +48,7 @@ export default defineConfig({
         }
 
         return defineViteConfig({
+          customLogger: componentViteLogger,
           plugins: [createCucumberFeaturePlugin(cucumberConfig)],
         });
       },
