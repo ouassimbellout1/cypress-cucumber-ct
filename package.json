@@ -1,0 +1,58 @@
+{
+  "name": "cypress-cucumber-vite-component-testing",
+  "version": "0.1.6",
+  "description": "Vite plugin for Cypress component testing with Cucumber feature files.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "main": "./dist/index.cjs",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && esbuild src/index.ts --bundle --platform=node --format=cjs --outfile=dist/index.cjs --packages=external",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "cypress",
+    "cucumber",
+    "vite",
+    "component-testing",
+    "bdd"
+  ],
+  "author": "Ouassim Bellout",
+  "license": "GPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ouassimbellout1/cypress-cucumber-vite-component-testing.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ouassimbellout1/cypress-cucumber-vite-component-testing/issues"
+  },
+  "homepage": "https://github.com/ouassimbellout1/cypress-cucumber-vite-component-testing",
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "@badeball/cypress-cucumber-preprocessor": ">=28",
+    "cypress": ">=16",
+    "esbuild": ">=0.23",
+    "vite": ">=8"
+  },
+  "devDependencies": {
+    "@badeball/cypress-cucumber-preprocessor": "^28.0.1",
+    "@types/node": "^26.6.12",
+    "cypress": "^16.6.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4"
+  }
+}
