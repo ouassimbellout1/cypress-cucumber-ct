@@ -114,8 +114,3 @@ Creates a Vite plugin for a Cypress component-testing project.
 - `config`: the `Cypress.PluginConfigOptions` object returned by Cypress `setupNodeEvents`.
 
 The plugin returns a standard Vite `Plugin`.
-
-## Release 0.1.6
-
-Updates the package usage example and makes the build lifecycle work with npm
-and pnpm.
