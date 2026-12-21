@@ -1,4 +1,4 @@
-# @wassims/cypress-cucumber-ct
+# @wassimsfrom/cypress-cucumber-ct
 
 Use Cucumber `.feature` files in Cypress Component Testing with a Vite dev server.
 
