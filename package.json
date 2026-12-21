@@ -1,5 +1,5 @@
 {
-  "name": "cypress-cucumber-vite-component-testing",
+  "name": "@wassims/cypress-cucumber-ct",
   "version": "0.1.6",
   "description": "Vite plugin for Cypress component testing with Cucumber feature files.",
   "type": "module",
@@ -8,6 +8,26 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
+    },
+    "./stencil": {
+      "types": "./dist/stencil.d.ts",
+      "import": "./dist/stencil.js",
+      "require": "./dist/stencil.cjs"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "import": "./dist/react.js",
+      "require": "./dist/react.cjs"
+    },
+    "./vue": {
+      "types": "./dist/vue.d.ts",
+      "import": "./dist/vue.js",
+      "require": "./dist/vue.cjs"
+    },
+    "./svelte": {
+      "types": "./dist/svelte.d.ts",
+      "import": "./dist/svelte.js",
+      "require": "./dist/svelte.cjs"
     }
   },
   "main": "./dist/index.cjs",
@@ -17,7 +37,7 @@
     "README.md"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.json && esbuild src/index.ts --bundle --platform=node --format=cjs --outfile=dist/index.cjs --packages=external",
+    "build": "tsc -p tsconfig.json && esbuild src/index.ts --bundle --platform=node --format=cjs --outfile=dist/index.cjs --packages=external && esbuild src/stencil.ts --bundle --platform=node --format=cjs --outfile=dist/stencil.cjs --packages=external && esbuild src/react.ts --bundle --platform=node --format=cjs --outfile=dist/react.cjs --packages=external && esbuild src/vue.ts --bundle --platform=node --format=cjs --outfile=dist/vue.cjs --packages=external && esbuild src/svelte.ts --bundle --platform=node --format=cjs --outfile=dist/svelte.cjs --packages=external",
     "prepare": "npm run build",
     "prepublishOnly": "npm run build"
   },
@@ -32,12 +52,12 @@
   "license": "GPL-3.0-only",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ouassimbellout1/cypress-cucumber-vite-component-testing.git"
+    "url": "git+https://github.com/ouassimbellout1/cypress-cucumber-ct.git"
   },
   "bugs": {
-    "url": "https://github.com/ouassimbellout1/cypress-cucumber-vite-component-testing/issues"
+    "url": "https://github.com/ouassimbellout1/cypress-cucumber-ct/issues"
   },
-  "homepage": "https://github.com/ouassimbellout1/cypress-cucumber-vite-component-testing",
+  "homepage": "https://github.com/ouassimbellout1/cypress-cucumber-ct",
   "publishConfig": {
     "access": "public"
   },

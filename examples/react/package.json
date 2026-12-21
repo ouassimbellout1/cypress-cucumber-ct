@@ -2,18 +2,23 @@
   "name": "cypress-cucumber-vite-react-example",
   "private": true,
   "type": "module",
-  "scripts": { "test:component": "cypress run --component --browser chrome" },
+  "scripts": {
+    "test:ct": "cypress run --component --browser chrome"
+  },
   "devDependencies": {
     "@badeball/cypress-cucumber-preprocessor": "^28.0.1",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.3.1",
     "cypress": "^16.6.0",
-    "cypress-cucumber-vite-component-testing": "file:../..",
+    "@wassims/cypress-cucumber-ct": "file:../..",
     "esbuild": "^0.28.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "vite": "^8.4.4"
   },
-  "allowScripts": { "esbuild": true, "cypress": true }
+  "allowScripts": {
+    "esbuild": true,
+    "cypress": true
+  }
 }

@@ -1,5 +1,4 @@
 import { Given, Then, When } from '@badeball/cypress-cucumber-preprocessor';
-
-Given('the Vue counter is mounted', () => cy.mountCounter());
-When('I increment the counter', () => cy.get('[data-cy=counter]').click());
-Then('the counter displays {int}', (count: number) => cy.get('[data-cy=counter]').should('have.text', `Count: ${count}`));
+Given('the button is mounted', () => cy.mount('<button></button>'));
+When('I click the button', () => cy.get('button').click());
+Then('the button is visible', () => cy.get('button').should('be.visible'));

@@ -21,6 +21,7 @@ export function createCucumberFeaturePlugin(
         bundle: true,
         format: 'esm',
         platform: 'browser',
+        external: ['react', 'react/*', 'react-dom', 'react-dom/*', '*.vue', '*.svelte'],
         write: false,
         plugins: [createEsbuildPlugin(config)],
       });

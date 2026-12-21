@@ -1,8 +1,9 @@
 import { defineConfig } from 'cypress';
+import { fileURLToPath } from 'node:url';
 import { createLogger, defineConfig as defineViteConfig, type LogOptions } from 'vite';
 import vue from '@vitejs/plugin-vue';
 import { addCucumberPreprocessorPlugin, afterRunHandler } from '@badeball/cypress-cucumber-preprocessor';
-import { createCucumberFeaturePlugin } from 'cypress-cucumber-vite-component-testing';
+import { createCucumberFeaturePlugin } from '@wassims/cypress-cucumber-ct';
 
 let cucumberConfig: Cypress.PluginConfigOptions | undefined;
 const componentViteLogger = createLogger();
@@ -25,7 +26,11 @@ export default defineConfig({
       bundler: 'vite',
       viteConfig: async () => {
         if (!cucumberConfig) throw new Error('Cucumber configuration was not initialized.');
-        return defineViteConfig({ customLogger: componentViteLogger, plugins: [vue(), createCucumberFeaturePlugin(cucumberConfig)] });
+        return defineViteConfig({
+          customLogger: componentViteLogger,
+          resolve: { alias: { '@components': fileURLToPath(new URL('./src', import.meta.url)) } },
+          plugins: [vue(), createCucumberFeaturePlugin(cucumberConfig)],
+        });
       },
     },
     specPattern: 'cypress/component/**/*.feature',

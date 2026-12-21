@@ -1,19 +1,19 @@
 {
-  "name": "cypress-cucumber-vite-component-testing-example",
+  "name": "@wassims/cypress-cucumber-ct-example",
   "private": true,
   "type": "module",
   "main": "dist/library/index.cjs.js",
   "collection": "dist/library/collection/collection-manifest.json",
   "scripts": {
     "build:components": "stencil build",
-    "test:component": "npm run build:components && cypress run --component --browser chrome",
-    "open:component": "npm run build:components && cypress open --component --browser chrome"
+    "open:component": "npm run build:components && cypress open --component --browser chrome",
+    "test:ct": "npm run build:components && cypress run --component --browser chrome"
   },
   "devDependencies": {
     "@badeball/cypress-cucumber-preprocessor": "^28.0.1",
     "@stencil/core": "^4.45.6",
     "cypress": "^16.6.0",
-    "cypress-cucumber-vite-component-testing": "file:..",
+    "@wassims/cypress-cucumber-ct": "file:../..",
     "esbuild": "^0.28.2",
     "vite": "^8.4.4"
   },

@@ -1,10 +1,4 @@
 import { mount } from 'cypress/vue';
-import Counter from '../../src/Counter.vue';
+import { registerVueMount } from '@wassims/cypress-cucumber-ct/vue';
 
-Cypress.Commands.add('mountCounter', () => { mount(Counter); });
-
-declare global {
-  namespace Cypress {
-    interface Chainable { mountCounter(): Chainable<void> }
-  }
-}
+registerVueMount(mount);

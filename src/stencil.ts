@@ -1,7 +1,3 @@
-import { defineCustomElements } from '../../loader';
-
-defineCustomElements();
-
 Cypress.Commands.add('mount', (html: string) => {
   cy.get('[data-cy-root]').then(($root) => {
     $root[0]!.innerHTML = html;
@@ -11,7 +7,9 @@ Cypress.Commands.add('mount', (html: string) => {
 declare global {
   namespace Cypress {
     interface Chainable {
-      mount(component: string): Cypress.Chainable<void>;
+      mount(html: string): Cypress.Chainable<void>;
     }
   }
 }
+
+export {};
