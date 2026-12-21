@@ -11,7 +11,7 @@ The package provides a Vite plugin that:
 ## Installation
 
 ```bash
-npm install -D @wassims/cypress-cucumber-ct
+npm install -D @wassimsfrom/cypress-cucumber-ct
 ```
 
 The package expects these peer dependencies to be installed in your project:
@@ -32,7 +32,7 @@ import {
   addCucumberPreprocessorPlugin,
   afterRunHandler,
 } from '@badeball/cypress-cucumber-preprocessor';
-import { createCucumberFeaturePlugin } from '@wassims/cypress-cucumber-ct';
+import { createCucumberFeaturePlugin } from '@wassimsfrom/cypress-cucumber-ct';
 
 let cucumberConfig: Cypress.PluginConfigOptions | undefined;
 
@@ -85,7 +85,7 @@ Register the Cypress framework mount function in the support file. React uses:
 
 ```ts
 import { mount } from 'cypress/react';
-import { registerReactMount } from '@wassims/cypress-cucumber-ct/react';
+import { registerReactMount } from '@wassimsfrom/cypress-cucumber-ct/react';
 
 registerReactMount(mount);
 ```
@@ -98,10 +98,10 @@ Given('the button is mounted', () => cy.mount('<button></button>'));
 
 For React, Vue, and Svelte, the adapter sends HTML strings to Cypress's component root and still delegates framework components to Cypress's framework mount function. Stencil mounts HTML directly into the component root. Each example clicks the button and checks that it remains visible.
 
-- React: `@wassims/cypress-cucumber-ct/react`
-- Vue: `@wassims/cypress-cucumber-ct/vue`
-- Svelte: `@wassims/cypress-cucumber-ct/svelte`
-- Stencil custom elements: `@wassims/cypress-cucumber-ct/stencil`
+- React: `@wassimsfrom/cypress-cucumber-ct/react`
+- Vue: `@wassimsfrom/cypress-cucumber-ct/vue`
+- Svelte: `@wassimsfrom/cypress-cucumber-ct/svelte`
+- Stencil custom elements: `@wassimsfrom/cypress-cucumber-ct/stencil`
 
 The Stencil application still needs to call `defineCustomElements()` to register its custom elements.
 

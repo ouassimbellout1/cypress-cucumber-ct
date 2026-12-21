@@ -1,5 +1,5 @@
 {
-  "name": "@wassims/cypress-cucumber-ct-example",
+  "name": "@wassimsfrom/cypress-cucumber-ct-example",
   "private": true,
   "type": "module",
   "main": "dist/library/index.cjs.js",
@@ -13,7 +13,7 @@
     "@badeball/cypress-cucumber-preprocessor": "^28.0.1",
     "@stencil/core": "^4.45.6",
     "cypress": "^16.6.0",
-    "@wassims/cypress-cucumber-ct": "file:../..",
+    "@wassimsfrom/cypress-cucumber-ct": "file:../..",
     "esbuild": "^0.28.2",
     "vite": "^8.4.4"
   },

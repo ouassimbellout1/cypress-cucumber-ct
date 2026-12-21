@@ -8,7 +8,7 @@ import {
   addCucumberPreprocessorPlugin,
   afterRunHandler,
 } from '@badeball/cypress-cucumber-preprocessor';
-import { createCucumberFeaturePlugin } from '@wassims/cypress-cucumber-ct';
+import { createCucumberFeaturePlugin } from '@wassimsfrom/cypress-cucumber-ct';
 
 let cucumberConfig: Cypress.PluginConfigOptions | undefined;
 const componentViteLogger = createLogger();
