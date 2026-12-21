@@ -1,8 +1,11 @@
 {
   "name": "@wassimsfrom/cypress-cucumber-ct",
   "version": "0.1.10",
-  "description": "Vite plugin for Cypress component testing with Cucumber feature files.",
+  "description": "Cucumber BDD integration for Cypress Component Testing with Vite. Run Gherkin feature files with React, Vue, Svelte, and Stencil.",
   "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -30,23 +33,34 @@
       "require": "./dist/svelte.cjs"
     }
   },
-  "main": "./dist/index.cjs",
-  "types": "./dist/index.d.ts",
   "files": [
     "dist",
     "README.md"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json && esbuild src/index.ts --bundle --platform=node --format=cjs --outfile=dist/index.cjs --packages=external && esbuild src/stencil.ts --bundle --platform=node --format=cjs --outfile=dist/stencil.cjs --packages=external && esbuild src/react.ts --bundle --platform=node --format=cjs --outfile=dist/react.cjs --packages=external && esbuild src/vue.ts --bundle --platform=node --format=cjs --outfile=dist/vue.cjs --packages=external && esbuild src/svelte.ts --bundle --platform=node --format=cjs --outfile=dist/svelte.cjs --packages=external",
-    "prepare": "npm run build",
-    "prepublishOnly": "npm run build"
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "prepack": "npm run build"
   },
   "keywords": [
     "cypress",
+    "cypress-component-testing",
+    "cypress-cucumber",
     "cucumber",
-    "vite",
+    "cucumber-preprocessor",
+    "gherkin",
+    "bdd",
+    "behavior-driven-development",
     "component-testing",
-    "bdd"
+    "vite",
+    "vite-plugin",
+    "esbuild",
+    "typescript",
+    "react",
+    "vue",
+    "svelte",
+    "stencil",
+    "test-automation"
   ],
   "author": "Ouassim Bellout",
   "license": "GPL-3.0-only",
@@ -57,7 +71,7 @@
   "bugs": {
     "url": "https://github.com/ouassimbellout1/cypress-cucumber-ct/issues"
   },
-  "homepage": "https://github.com/ouassimbellout1/cypress-cucumber-ct",
+  "homepage": "https://github.com/ouassimbellout1/cypress-cucumber-ct#readme",
   "publishConfig": {
     "access": "public"
   },
