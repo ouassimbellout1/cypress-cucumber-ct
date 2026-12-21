@@ -1,5 +1,5 @@
 {
-  "name": "@wassims/cypress-cucumber-ct",
+  "name": "@wassimsfrom/cypress-cucumber-ct",
   "version": "0.1.6",
   "description": "Vite plugin for Cypress component testing with Cucumber feature files.",
   "type": "module",
