@@ -1,5 +1,6 @@
 # @wassimsfrom/cypress-cucumber-ct
 
+[![Build](https://img.shields.io/github/actions/workflow/status/ouassimbellout1/cypress-cucumber-ct/publish-packages.yml?branch=main&label=Build&logo=github)](https://github.com/ouassimbellout1/cypress-cucumber-ct/actions/workflows/publish-packages.yml)
 [![npm version](https://img.shields.io/npm/v/@wassimsfrom/cypress-cucumber-ct.svg)](https://www.npmjs.com/package/@wassimsfrom/cypress-cucumber-ct)
 [![npm downloads](https://img.shields.io/npm/dm/@wassimsfrom/cypress-cucumber-ct.svg)](https://www.npmjs.com/package/@wassimsfrom/cypress-cucumber-ct)
 [![GitHub stars](https://img.shields.io/github/stars/ouassimbellout1/cypress-cucumber-ct?style=flat)](https://github.com/ouassimbellout1/cypress-cucumber-ct/stargazers)
