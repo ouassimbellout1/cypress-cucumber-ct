@@ -1,8 +1,8 @@
-# @wassimsfrom/cypress-cucumber-ct
+# @wassert/cypress-cucumber-ct
 
 [![Build](https://img.shields.io/github/actions/workflow/status/ouassimbellout1/cypress-cucumber-ct/publish-packages.yml?branch=main&label=Build&logo=github)](https://github.com/ouassimbellout1/cypress-cucumber-ct/actions/workflows/publish-packages.yml)
-[![npm version](https://img.shields.io/npm/v/@wassimsfrom/cypress-cucumber-ct.svg)](https://www.npmjs.com/package/@wassimsfrom/cypress-cucumber-ct)
-[![npm downloads](https://img.shields.io/npm/dm/@wassimsfrom/cypress-cucumber-ct.svg)](https://www.npmjs.com/package/@wassimsfrom/cypress-cucumber-ct)
+[![npm version](https://img.shields.io/npm/v/@wassert/cypress-cucumber-ct.svg)](https://www.npmjs.com/package/@wassert/cypress-cucumber-ct)
+[![npm downloads](https://img.shields.io/npm/dm/@wassert/cypress-cucumber-ct.svg)](https://www.npmjs.com/package/@wassert/cypress-cucumber-ct)
 [![GitHub stars](https://img.shields.io/github/stars/ouassimbellout1/cypress-cucumber-ct?style=flat)](https://github.com/ouassimbellout1/cypress-cucumber-ct/stargazers)
 [![GitHub license](https://img.shields.io/github/license/ouassimbellout1/cypress-cucumber-ct)](./LICENSE)
 
@@ -10,7 +10,7 @@
 
 Write and execute Gherkin `.feature` files in Cypress Component Testing projects using **React, Vue, Svelte, or Stencil**.
 
-📦 [npm Package](https://www.npmjs.com/package/@wassimsfrom/cypress-cucumber-ct) |
+📦 [npm Package](https://www.npmjs.com/package/@wassert/cypress-cucumber-ct) |
 💻 [GitHub Repository](https://github.com/ouassimbellout1/cypress-cucumber-ct) |
 🐛 [Report an Issue](https://github.com/ouassimbellout1/cypress-cucumber-ct/issues)
 
@@ -22,7 +22,7 @@ Cypress Component Testing allows developers to test UI components in isolation.
 
 Cucumber enables Behavior-Driven Development (BDD), allowing test scenarios to be expressed in a human-readable format using Gherkin syntax.
 
-**@wassimsfrom/cypress-cucumber-ct** integrates these approaches by enabling Cucumber `.feature` files to run within Cypress Component Testing projects powered by Vite.
+**@wassert/cypress-cucumber-ct** integrates these approaches by enabling Cucumber `.feature` files to run within Cypress Component Testing projects powered by Vite.
 
 The package provides a Vite plugin that:
 
@@ -55,10 +55,10 @@ The package includes framework-specific mounting adapters.
 
 | Framework | Adapter |
 |-----------|---------|
-| React | `@wassimsfrom/cypress-cucumber-ct/react` |
-| Vue | `@wassimsfrom/cypress-cucumber-ct/vue` |
-| Svelte | `@wassimsfrom/cypress-cucumber-ct/svelte` |
-| Stencil | `@wassimsfrom/cypress-cucumber-ct/stencil` |
+| React | `@wassert/cypress-cucumber-ct/react` |
+| Vue | `@wassert/cypress-cucumber-ct/vue` |
+| Svelte | `@wassert/cypress-cucumber-ct/svelte` |
+| Stencil | `@wassert/cypress-cucumber-ct/stencil` |
 
 Each framework has a dedicated example demonstrating integration with Cypress Component Testing.
 
@@ -71,7 +71,7 @@ Each framework has a dedicated example demonstrating integration with Cypress Co
 Install the package as a development dependency:
 
 ```bash
-npm install -D @wassimsfrom/cypress-cucumber-ct
+npm install -D @wassert/cypress-cucumber-ct
 ```
 
 ### Peer Dependencies
@@ -112,7 +112,7 @@ import {
 
 import {
   createCucumberFeaturePlugin,
-} from '@wassimsfrom/cypress-cucumber-ct';
+} from '@wassert/cypress-cucumber-ct';
 
 let cucumberConfig: Cypress.PluginConfigOptions | undefined;
 
@@ -260,7 +260,7 @@ import { mount } from 'cypress/react';
 
 import {
   registerReactMount,
-} from '@wassimsfrom/cypress-cucumber-ct/react';
+} from '@wassert/cypress-cucumber-ct/react';
 
 registerReactMount(mount);
 ```
@@ -276,7 +276,7 @@ The Vue adapter is available through:
 ```ts
 import {
   registerVueMount,
-} from '@wassimsfrom/cypress-cucumber-ct/vue';
+} from '@wassert/cypress-cucumber-ct/vue';
 ```
 
 It provides HTML string mounting support while preserving delegation to the Vue component mount function.
@@ -358,7 +358,7 @@ Creates a Vite plugin that***ocesses Cucumber `.feature` file***n a Cypress Comp
 ```ts
 impor***
   createCucumberFeaturePlugin,
-***rom '@wassimsfrom/cypress-cucumb***ct';
+***rom '@wassert/cypress-cucumb***ct';
 ```
 
 **Parameter**
@@ -382,10 +382,10 @@ createCucumbe***aturePlugin(cucumberConfig)
 ```
 ***# Framework Adapter Entry Points***he package exposes the following***amework-specific modules:
 
-```te***@wassimsfrom/cypress-cucumber-ct***act
-@wassimsfrom/cypress-cucumbe***t/vue
-@wassimsfrom/cypress-cucum***-ct/svelte
-@wassimsfrom/cypress-***umber-ct/stencil
+```te***@wassert/cypress-cucumber-ct***act
+@wassert/cypress-cucumbe***t/vue
+@wassert/cypress-cucum***-ct/svelte
+@wassert/cypress-***umber-ct/stencil
 ```
 
 Refer to t***included examples for framework-***cific configuration.
@@ -501,7 +501,7 @@ When repor*ing an issue, include:
 
 - Cypress *inks
 
-- 📦 [npm Package](https://www.npmjs.com/package/@wassimsfrom/cypress-cucumber-ct)
+- 📦 [npm Package](https://www.npmjs.com/package/@wassert/cypress-cucumber-ct)
 - 💻 [GitHub Repository](https://github.com/ouassimbellout1/cypress-cucumber-ct)
 - 🐛 [Issues](https://github.com/ouassimbellout1/cypress-cucumber-ct)
 - ⭐ [Star the Repository](https://github.com/ouassimbellout1/cypress-cucumber-ct)
@@ -510,7 +510,7 @@ When repor*ing an issue, include:
 
 ## ⭐ Support the Project
 
-If you find **@wassimsfrom/cypress-cucumber-ct** useful:
+If you find **@wassert/cypress-cucumber-ct** useful:
 
 - ⭐ Star the repository on GitHub.
 - 📦 Try the package in your Cypress Component Testing projects.

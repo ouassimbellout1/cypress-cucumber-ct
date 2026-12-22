@@ -9,7 +9,7 @@
     "@badeball/cypress-cucumber-preprocessor": "^28.0.1",
     "@sveltejs/vite-plugin-svelte": "^7.1.0",
     "cypress": "^16.6.0",
-    "@wassimsfrom/cypress-cucumber-ct": "file:../..",
+    "@wassert/cypress-cucumber-ct": "file:../..",
     "esbuild": "^0.28.2",
     "svelte": "^5.56.1",
     "vite": "^8.4.4"

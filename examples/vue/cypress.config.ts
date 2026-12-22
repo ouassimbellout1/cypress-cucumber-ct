@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { createLogger, defineConfig as defineViteConfig, type LogOptions } from 'vite';
 import vue from '@vitejs/plugin-vue';
 import { addCucumberPreprocessorPlugin, afterRunHandler } from '@badeball/cypress-cucumber-preprocessor';
-import { createCucumberFeaturePlugin } from '@wassimsfrom/cypress-cucumber-ct';
+import { createCucumberFeaturePlugin } from '@wassert/cypress-cucumber-ct';
 
 let cucumberConfig: Cypress.PluginConfigOptions | undefined;
 const componentViteLogger = createLogger();

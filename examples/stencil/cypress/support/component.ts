@@ -1,4 +1,4 @@
 import { defineCustomElements } from '../../loader';
-import '@wassimsfrom/cypress-cucumber-ct/stencil';
+import '@wassert/cypress-cucumber-ct/stencil';
 
 defineCustomElements();
