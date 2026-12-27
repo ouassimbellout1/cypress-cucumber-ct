@@ -174,6 +174,34 @@ Register the mount command in the component support file before running this sce
 
 ## Register the mount command
 
+### Mount architecture
+
+The component support file selects a renderer once. Dotted arrows show setup;
+solid arrows follow a Cucumber step as it mounts a component in the browser.
+
+```mermaid
+flowchart LR
+    support["cypress/support/component.ts"] -. configures .-> core["registerMount()<br/>src/mount.ts"]
+    core -. registers .-> mount["cy.mount()"]
+    core -. registers .-> html["cy.mountHtml()"]
+
+    feature["button.feature"] --> step["Given step"]
+    step --> mount
+    step --> html
+    mount -->|adapter supplied| adapter["Project adapter<br/>React · Vue · Svelte · custom"]
+    mount -->|HTML mode, including Stencil| insert["Insert raw HTML"]
+    html --> insert
+    adapter --> root["Component DOM<br/>[data-cy-root]"]
+    insert --> root
+    page["component-index.html"] -. provides .-> root
+```
+
+In the Stencil example, the support file imports `/stencil`, which calls
+`registerMount()` in HTML mode. It also calls `defineCustomElements()` so the
+browser can render `<button-component>` when the step inserts its tag.
+
+### Configure an adapter
+
 In `cypress/support/component.ts`, register the renderer for your project. The
 adapter receives every argument, including strings, and Cypress yields its result.
 Declare the command with the adapter's signature to preserve its overloads,
