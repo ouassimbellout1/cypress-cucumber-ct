@@ -1,29 +1,16 @@
-import type { mount as CypressSvelteMount } from 'cypress/svelte';
+import './mount.js';
+import type { mount } from 'cypress/svelte';
+import { registerLegacyMount } from './legacy-mount.js';
 
-type SvelteComponent = Parameters<typeof CypressSvelteMount>[0];
-type SvelteMountComponent = SvelteComponent | string;
-
-export function registerSvelteMount(
-  mount: (...args: any[]) => any,
-): void {
-  Cypress.Commands.add('mount', (component: SvelteMountComponent) => {
-    if (typeof component === 'string') {
-      cy.get('[data-cy-root]').then(($root) => {
-        $root[0]!.innerHTML = component;
-      });
-      return;
-    }
-
-      mount(component);
-  });
+export function registerSvelteMount(adapter: typeof mount): void {
+  registerLegacyMount(adapter);
 }
 
 declare global {
   namespace Cypress {
     interface Chainable {
-      mount(component: SvelteMountComponent): Cypress.Chainable<void>;
+      mount(html: string): Chainable<JQuery<HTMLElement>>;
+      mount(...args: Parameters<typeof mount>): ReturnType<typeof mount>;
     }
   }
 }
-
-export {};

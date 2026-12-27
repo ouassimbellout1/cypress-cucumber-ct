@@ -1,5 +1,14 @@
 # Vue example
 
-The Cucumber example mounts a button with `cy.mount('<button></button>')`, clicks it, and checks that it is visible.
+The scenario mounts Button.vue with an initial count of 4, checks the wrapper and clicks the button to reach 5.
 
-From this folder, run `npm --prefix ../.. install`, `npm install --install-links`, then `npm run test:ct`. Chrome must be installed.
+[Scenario](./cypress/component/button.feature) · [Step definitions](./cypress/support/step_definitions/button.steps.ts)
+
+With Chrome installed, run these commands from this folder:
+
+```sh
+npm --prefix ../.. install
+npm --prefix ../.. run build
+npm install --install-links
+npm run test:ct
+```

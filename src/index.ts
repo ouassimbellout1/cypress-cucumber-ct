@@ -1,7 +1,6 @@
 import { createEsbuildPlugin } from '@badeball/cypress-cucumber-preprocessor/esbuild';
 import esbuild from 'esbuild';
 import type { Plugin } from 'vite';
-
 export function createCucumberFeaturePlugin(
   config: Cypress.PluginConfigOptions,
 ): Plugin {

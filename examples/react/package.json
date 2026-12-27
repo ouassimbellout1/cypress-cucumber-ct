@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test:ct": "cypress run --component --browser chrome"
+    "build:components": "vite build",
+    "test:ct": "npm run build:components && cypress run --component --browser chrome"
   },
   "devDependencies": {
     "@badeball/cypress-cucumber-preprocessor": "^28.0.1",

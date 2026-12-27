@@ -1,26 +1,16 @@
-import type { mount as CypressReactMount } from 'cypress/react';
+import './mount.js';
+import type { mount } from 'cypress/react';
+import { registerLegacyMount } from './legacy-mount.js';
 
-type ReactComponent = Parameters<typeof CypressReactMount>[0];
-
-export function registerReactMount(mount: (...args: any[]) => any): void {
-  Cypress.Commands.add('mount', (component: ReactComponent) => {
-    if (typeof component === 'string') {
-      cy.get('[data-cy-root]').then(($root) => {
-        $root[0]!.innerHTML = component;
-      });
-      return;
-    }
-
-    mount(component);
-  });
+export function registerReactMount(adapter: typeof mount): void {
+  registerLegacyMount(adapter);
 }
 
 declare global {
   namespace Cypress {
     interface Chainable {
-      mount(component: ReactComponent): Cypress.Chainable<void>;
+      mount(html: string): Chainable<JQuery<HTMLElement>>;
+      mount(...args: Parameters<typeof mount>): ReturnType<typeof mount>;
     }
   }
 }
-
-export {};

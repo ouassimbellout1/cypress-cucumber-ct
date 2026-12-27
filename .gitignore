@@ -7,3 +7,6 @@ examples/*/cypress/videos/
 .env
 .env.*
 !.env.example
+*.tsbuildinfo
+npm-debug.log*
+/wassert-cypress-cucumber-ct-*.tgz

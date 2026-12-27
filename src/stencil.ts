@@ -1,13 +1,11 @@
-Cypress.Commands.add('mount', (html: string) => {
-  cy.get('[data-cy-root]').then(($root) => {
-    $root[0]!.innerHTML = html;
-  });
-});
+import { registerMount } from './mount.js';
+
+registerMount();
 
 declare global {
   namespace Cypress {
     interface Chainable {
-      mount(html: string): Cypress.Chainable<void>;
+      mount(html: string): Chainable<JQuery<HTMLElement>>;
     }
   }
 }

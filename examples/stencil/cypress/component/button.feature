@@ -1,5 +1,5 @@
 Feature: Button component
-  Scenario: Click the button
+  Scenario: Clicking the button increments the count
     Given the button is mounted
     When I click the button
-    Then the button is visible
+    Then the count is 1

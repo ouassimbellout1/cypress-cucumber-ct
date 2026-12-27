@@ -17,6 +17,11 @@
       "import": "./dist/stencil.js",
       "require": "./dist/stencil.cjs"
     },
+    "./mount": {
+      "types": "./dist/mount.d.ts",
+      "import": "./dist/mount.js",
+      "require": "./dist/mount.cjs"
+    },
     "./react": {
       "types": "./dist/react.d.ts",
       "import": "./dist/react.js",
@@ -38,7 +43,8 @@
     "README.md"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.json && esbuild src/index.ts --bundle --platform=node --format=cjs --outfile=dist/index.cjs --packages=external && esbuild src/stencil.ts --bundle --platform=node --format=cjs --outfile=dist/stencil.cjs --packages=external && esbuild src/react.ts --bundle --platform=node --format=cjs --outfile=dist/react.cjs --packages=external && esbuild src/vue.ts --bundle --platform=node --format=cjs --outfile=dist/vue.cjs --packages=external && esbuild src/svelte.ts --bundle --platform=node --format=cjs --outfile=dist/svelte.cjs --packages=external",
+    "clean": "git clean -fdX -- node_modules dist coverage \"**/node_modules/\" \"**/dist/\" \"**/coverage/\" \"**/cypress/screenshots/\" \"**/cypress/videos/\" examples/stencil/.stencil examples/stencil/loader \"*.tsbuildinfo\" \"npm-debug.log*\" \"wassert-cypress-cucumber-ct-*.tgz\"",
+    "build": "tsc -p tsconfig.json && esbuild src/index.ts --bundle --platform=node --format=cjs --outfile=dist/index.cjs --packages=external && esbuild src/mount.ts --bundle --platform=node --format=cjs --outfile=dist/mount.cjs --packages=external && esbuild src/stencil.ts --bundle --platform=node --format=cjs --outfile=dist/stencil.cjs --packages=external && esbuild src/react.ts --bundle --platform=node --format=cjs --outfile=dist/react.cjs --packages=external && esbuild src/vue.ts --bundle --platform=node --format=cjs --outfile=dist/vue.cjs --packages=external && esbuild src/svelte.ts --bundle --platform=node --format=cjs --outfile=dist/svelte.cjs --packages=external",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "prepack": "npm run build"
   },

@@ -6,7 +6,7 @@
 [![GitHub stars](https://img.shields.io/github/stars/ouassimbellout1/cypress-cucumber-ct?style=flat)](https://github.com/ouassimbellout1/cypress-cucumber-ct/stargazers)
 [![GitHub license](https://img.shields.io/github/license/ouassimbellout1/cypress-cucumber-ct)](./LICENSE)
 
-**Bring Cucumber BDD to Cypress Component Testing with Vite.**
+**An extensible mount command for Cypress Component Testing, with Cucumber integration for Vite projects.**
 
 Write and execute Gherkin `.feature` files in Cypress Component Testing projects using **React, Vue, Svelte, or Stencil**.
 
@@ -51,18 +51,10 @@ This enables developers to describe component behavior using **Given, When, and 
 
 ## 🧩 Supported Frameworks
 
-The package includes framework-specific mounting adapters.
-
-| Framework | Adapter |
-|-----------|---------|
-| React | `@wassert/cypress-cucumber-ct/react` |
-| Vue | `@wassert/cypress-cucumber-ct/vue` |
-| Svelte | `@wassert/cypress-cucumber-ct/svelte` |
-| Stencil | `@wassert/cypress-cucumber-ct/stencil` |
-
-Each framework has a dedicated example demonstrating integration with Cypress Component Testing.
-
-> **Note:** Cypress currently labels its Svelte Component Testing support as alpha.
+React, Vue and Svelte use the shared `@wassert/cypress-cucumber-ct/mount`
+entry with a renderer registered in the component support file. Stencil uses
+`@wassert/cypress-cucumber-ct/stencil` for registered custom elements.
+See [mount registration and compatibility](#register-the-mount-command).
 
 ---
 
@@ -99,63 +91,14 @@ Configure Cypress to execute Cucumber `.feature` files using the Vite developmen
 
 ### Step 1: Configure Cypress
 
-Create or update your `cypress.config.ts` file:
+Start with the configuration for your framework. Each example registers the
+Cucumber preprocessor in `setupNodeEvents` and passes its configuration to
+`createCucumberFeaturePlugin` alongside the framework's Vite plugins.
 
-```ts
-import { defineConfig } from 'cypress';
-import { defineConfig as defineConfigVite } from 'vite';
-
-import {
-  addCucumberPreprocessorPlugin,
-  afterRunHandler,
-} from '@badeball/cypress-cucumber-preprocessor';
-
-import {
-  createCucumberFeaturePlugin,
-} from '@wassert/cypress-cucumber-ct';
-
-let cucumberConfig: Cypress.PluginConfigOptions | undefined;
-
-export default defineConfig({
-  component: {
-    async setupNodeEvents(on, config) {
-      await addCucumberPreprocessorPlugin(on, config, {
-        omitAfterRunHandler: true,
-      });
-
-      cucumberConfig = config;
-
-      on('after:run', async (results) => {
-        if (results) {
-          await afterRunHandler(config, results);
-        }
-      });
-
-      return config;
-    },
-
-    devServer: {
-      bundler: 'vite',
-
-      viteConfig: async () => {
-        if (!cucumberConfig) {
-          throw new Error(
-            'Cucumber configuration was not initialized.'
-          );
-        }
-
-        return defineConfigVite({
-          plugins: [
-            createCucumberFeaturePlugin(cucumberConfig),
-          ],
-        });
-      },
-    },
-
-    specPattern: 'cypress/component/**/*.feature',
-  },
-});
-```
+[React configuration](./examples/react/cypress.config.ts) ·
+[Vue configuration](./examples/vue/cypress.config.ts) ·
+[Svelte configuration](./examples/svelte/cypress.config.ts) ·
+[Stencil configuration](./examples/stencil/cypress.config.ts)
 
 ### How the Configuration Works
 
@@ -180,10 +123,10 @@ specPattern: 'cypress/component/**/*.feature'
 
 You can customize this pattern to match your project's directory structure.
 
-For example, the included repository examples use component feature files under:
+The included examples place their feature files under:
 
 ```text
-cypress/components/features/**/*.feature
+cypress/component/**/*.feature
 ```
 
 Use the pattern that matches your application.
@@ -198,315 +141,116 @@ This makes test behavior easier to understand and discuss between developers, te
 
 ### Example: Button Component
 
-Create a file named:
-
-`button.feature`
+The Vue example mounts `Button.vue` with an initial count of four. Its
+[button.feature](./examples/vue/cypress/component/button.feature) contains:
 
 ```gherkin
-Feature: Button Component
-
-  As a user
-  I want to interact with a button
-  So that I can verify its behavior
-
-  Scenario: Button remains visible after clicking
+Feature: Button component
+  Scenario: Clicking the button increments the count
     Given the button is mounted
     When I click the button
-    Then the button should remain visible
+    Then the count is 5
 ```
 
 ### Step Definitions
 
-Step definitions connect Gherkin scenarios to Cypress commands.
-
-For example:
+The matching [step definitions](./examples/vue/cypress/support/step_definitions/button.steps.ts)
+use the example's `@components` alias:
 
 ```ts
-import {
-  Given,
-  When,
-  Then,
-} from '@badeball/cypress-cucumber-preprocessor';
+import { Given, Then, When } from '@badeball/cypress-cucumber-preprocessor';
+import Button from '@components/Button.vue';
 
 Given('the button is mounted', () => {
-  cy.mount('<button></button>');
+  cy.mount(Button, { props: { initial: 4 } }).its('wrapper').should('exist');
 });
-
-When('I click the button', () => {
-  cy.get('button').click();
-});
-
-Then('the button should remain visible', () => {
-  cy.get('button').should('be.visible');
-});
+When('I click the button', () => cy.get('button').click());
+Then('the count is {int}', (count: number) => cy.get('button').should('have.text', String(count)));
 ```
 
-The HTML string mounting behavior shown above is provided through the package's framework-specific mounting adapters.
-
-Each included framework example demonstrates this behavior.
+Register the mount command in the component support file before running this scenario.
 
 ---
 
-## ⚛️ Framework Integration
+## Register the mount command
 
-The package provides dedicated adapters for integrating Cypress mounting with Cucumber component tests.
-
-### React
-
-Register the React mounting function in your Cypress component support file.
+In `cypress/support/component.ts`, register the renderer for your project. The
+adapter receives every argument, including strings, and Cypress yields its result.
+Declare the command with the adapter's signature to preserve its overloads,
+options and return type in your tests.
 
 ```ts
-import { mount } from 'cypress/react';
+import { mount } from 'cypress/vue';
+import { registerMount } from '@wassert/cypress-cucumber-ct/mount';
 
-import {
-  registerReactMount,
-} from '@wassert/cypress-cucumber-ct/react';
+registerMount(mount);
 
-registerReactMount(mount);
+declare global {
+  namespace Cypress {
+    interface Chainable {
+      mount: typeof mount;
+    }
+  }
+}
 ```
 
-The React adapter supports mounting HTML strings into the Cypress component root while continuing to delegate framework components to Cypress's React mounting function.
+Use `cy.mountHtml('<button>Save</button>')` for raw markup. It yields the Cypress
+component root. When switching from a live framework component to raw HTML in
+the same test, unmount the component with its renderer first so it can clean up.
+For an HTML-only project, call `registerMount()` and declare
+`mount: Cypress.Chainable['mountHtml']` in the project's Chainable interface.
+Register custom elements before inserting their tags.
 
-📖 [React Example](./examples/react/)
+The existing `/react`, `/vue` and `/svelte` helpers continue to treat strings
+as raw HTML. When migrating to `/mount` with an adapter, change those HTML calls
+to `cy.mountHtml()`. The `/stencil` entry registers HTML mounting on import.
 
-### Vue
+### Examples
 
-The Vue adapter is available through:
+| Project | Mount behavior |
+| --- | --- |
+| [React](./examples/react/) | A custom adapter enables strict mode and delegates to Cypress React. |
+| [Vue](./examples/vue/) | The native adapter receives component props and yields a wrapper. |
+| [Svelte](./examples/svelte/) | The native adapter renders a component with an initial count. |
+| [Stencil](./examples/stencil/) | A registered custom element renders its button in a shadow root. |
 
-```ts
-import {
-  registerVueMount,
-} from '@wassert/cypress-cucumber-ct/vue';
-```
+Run `npm run test:ct` inside an example after installing its dependencies.
+Other frameworks can supply a mounting function and a compatible Vite component
+test setup. Angular integration has not been verified.
 
-It provides HTML string mounting support while preserving delegation to the Vue component mount function.
+## Repository commands
 
-For complete registration and usage, refer to the example project.
+Run `npm install`, `npm run typecheck` and `npm run build` from the repository
+root to install dependencies, check the package types and compile the package.
+From an example directory, run `npm install --install-links` and `npm run test:ct`.
+The test script builds the example before starting Cypress in Chrome.
 
-📖 [Vue Example](./examples/vue/)
-
-### Svelte
-
-The Svelte adapter is available through:
-
-```ts
-import {
-  regis***SvelteMount,
-} from '@wassimsfro***ypress-cucumber-ct/svelte';
-```
-*** follows the same general mounti***approach used by the React and V***adapters.
-
-For complete setup in***uctions, see the included exampl***
-📖 [Svelte Example](./examples/***lte/)
-
-> **Note:** Svelte Compon*** Testing support is currently la***ed alpha by Cypress.
-
-### Stenci***The Stencil adapter is available***rough:
-
-```ts
-import '@wassimsfr***cypress-cucumber-ct/stencil';
-``***The Stencil adapter mounts HTML ***ectly into the Cypress component***ot.
-
-Stencil applications must r***ster their custom elements using***efineCustomElements()`.
-
-Refer t***he example for the complete appl***tion setup and adapter initializ***on.
-
-📖 [Stencil Example](./exam***s/stencil/)
-
----
-
-## 💻 Examples***his repository contains sample p***ects demonstrating the integrati***with different component framewo***.
-
-| Framework | Example |
-|----***----|---------|
-| React | [View ***ct Example](./examples/react/) |***Vue | [View Vue Example](./examp***/vue/) |
-| Svelte | [View Svelte***ample](./examples/svelte/) |
-| S***cil | [View Stencil Example](./e***ples/stencil/) |
-
-Each example d***nstrates:
-
-- Cypress Component T***ing configuration.
-- Cucumber fe***re file integration.
-- Framework***ecific mounting.
-- Gherkin scena***s.
-- Cypress assertions.
-
-### Ru***ng Component Tests
-
-After config***ng your project, open Cypress:
-
-***bash
-npx cypress open --componen***``
-
-To execute component tests f*** the command line:
-
-```bash
-npx ***ress run --component
-```
-
-Make s*** the project dependencies and fr***work-specific Cypress configurat*** are installed before running th***ests.
-
----
-
-## 🔧 API Reference
-***# `createCucumberFeaturePlugin(c***ig)`
-
-Creates a Vite plugin that***ocesses Cucumber `.feature` file***n a Cypress Component Testing en***onment.
-
-**Import**
-
-```ts
-impor***
-  createCucumberFeaturePlugin,
-***rom '@wassert/cypress-cucumb***ct';
-```
-
-**Parameter**
-
-```ts
-c***ig: Cypress.PluginConfigOptions
-***
-
-The Cypress configuration obje***provided through `setupNodeEvent***
-
-**Return type**
-
-```ts
-Plugin
-***
-
-Returns a standard Vite plugin*****Example**
-
-```ts
-createCucumbe***aturePlugin(cucumberConfig)
-```
-***# Framework Adapter Entry Points***he package exposes the following***amework-specific modules:
-
-```te***@wassert/cypress-cucumber-ct***act
-@wassert/cypress-cucumbe***t/vue
-@wassert/cypress-cucum***-ct/svelte
-@wassert/cypress-***umber-ct/stencil
-```
-
-Refer to t***included examples for framework-***cific configuration.
-
----
-
-## 🎯***y Use This Package?
-
-Cucumber al***s automated tests to be describe***n a readable, behavior-focused f***at.
-
-Cypress Component Testing p***ides an environment for testing ***components independently.
-
-This ***kage brings these approaches tog***er.
-
-### Without Cucumber
-
-A com***ent test is typically written di***tly in JavaScript or TypeScript ***ng Cypress commands.
-
-### With C***mber
-
-The expected component beh***or can be described using Gherki***
-```gherkin
-Scenario: Button int***ction
-  Given the button is moun***
-  When I click the button
-  The***he button should remain visible
-***
-
-The step definitions implement***at behavior using Cypress.
-
-This***proach can be useful when:
-
-- Yo***team follows Behavior-Driven Dev***pment practices.
-- You want read***e component test scenarios.
-- De***opers and QA engineers collabora***on test specifications.
-- You al***dy use Cucumber in your testing ***jects.
-- You want to organize co***nent behavior using Gherkin feat*** files.
-
----
-
-## 🔍 How Is This ***ferent from Cucumber E2E Testing***Cucumber is commonly used for en***o-end testing.
-
-However, this pa***ge specifically targets **Cypres***omponent Testing**.
-
-| Testing A*proach | Primary Focus |
-|--------*---------|---------------|
-| Cypre*s E2E + Cucumber | Complete applic*tion workflows |
-| Cypress Compone*t Testing | Individual UI componen*s |
-| Cypress Component Testing + *ucumber | Individual UI components*described using Gherkin |
-
-The pac*age integrates Cucumber feature fi*e processing into the Vite-based C*press Component Testing workflow.
-*It does not replace Cypress or the*Cucumber preprocessor.
-
-Instead, i* provides integration between them*
-
----
+Run `npm run clean` from the root to delete installed dependencies and build
+outputs in the repository and its examples. It also removes ignored coverage
+and Cypress artifacts, the Stencil cache and loader, TypeScript build info,
+npm debug logs and local package archives. Reinstall dependencies before the
+next build.
 
 ## 🛠️ Troubleshooting
 
-###*Feature Files Are Not Discovered
+If an IDE terminal exports `ELECTRON_RUN_AS_NODE=1` and Cypress fails to load
+Electron, run `env -u ELECTRON_RUN_AS_NODE npm run test:ct` from the example
+directory on Linux or macOS.
 
-*erify that your `specPattern` matc*es the location of your `.feature`*files.
+If Cypress cannot discover a feature, check that its path matches
+`component.specPattern`. Initialize the Cucumber preprocessor in
+`setupNodeEvents` before creating the Vite plugin. Install the peer dependency
+versions listed in `package.json`.
 
-Example:
+For mounting errors, check the component support file in the matching example.
+Stencil requires `defineCustomElements()` before mounting a component tag.
 
-```ts
-specPatter*: 'cypress/component/**/*.feature'*```
+## Contributing
 
-### Cucumber Configuration Wa* Not Initialized
+To report an issue, include your Cypress version, framework, configuration and
+steps to reproduce. Pull requests with a component test are welcome.
 
-If you encounter*
-
-```text
-Cucumber configuration w*s not initialized.
-```
-
-Verify tha* `setupNodeEvents` initializes the*Cucumber preprocessor before the V*te plugin attempts to access its c*nfiguration.
-
-### Missing Peer Dep*ndencies
-
-Ensure the required peer*dependencies are installed and com*atible with your package version.
-*### Component Mounting Issues
-
-Ver*fy that the correct framework adap*er has been registered.
-
-For frame*ork-specific configuration, consul* the corresponding example project*
-
-### Stencil Components Are Not R*gistered
-
-Ensure the Stencil appli*ation calls `defineCustomElements(*` to register its custom elements.*
----
-
-## 🤝 Contributing
-
-Contribu*ions are welcome!
-
-If you would li*e to improve the package:
-
-1. Fork*the repository.
-2. Create a branch*for your changes.
-3. Implement and*test your changes.
-4. Open a pull *equest describing your contributio*.
-
-Suggestions, bug reports, docum*ntation improvements, and framewor*-related contributions are appreci*ted.
-
-### Report an Issue
-
-If you *ncounter a problem, please open a *itHub issue:
-
-[GitHub Issues](https://github.com/ouassimbellout1/cypress-cucumber-ct/issues)
-
-When repor*ing an issue, include:
-
-- Cypress *inks
-
-- 📦 [npm Package](https://www.npmjs.com/package/@wassert/cypress-cucumber-ct)
-- 💻 [GitHub Repository](https://github.com/ouassimbellout1/cypress-cucumber-ct)
-- 🐛 [Issues](https://github.com/ouassimbellout1/cypress-cucumber-ct)
-- ⭐ [Star the Repository](https://github.com/ouassimbellout1/cypress-cucumber-ct)
-
----
+[Report an issue](https://github.com/ouassimbellout1/cypress-cucumber-ct/issues)
 
 ## ⭐ Support the Project
 

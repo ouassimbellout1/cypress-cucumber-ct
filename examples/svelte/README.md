@@ -1,5 +1,14 @@
 # Svelte example
 
-The Cucumber example mounts a button with `cy.mount('<button></button>')`, clicks it, and checks that it is visible.
+The scenario mounts Button.svelte with an initial count of 4, checks the component and clicks the button to reach 5.
 
-From this folder, run `npm --prefix ../.. install`, `npm install --install-links`, then `npm run test:ct`. Chrome must be installed. Cypress currently marks Svelte component testing as alpha.
+[Scenario](./cypress/component/button.feature) · [Step definitions](./cypress/support/step_definitions/button.steps.ts)
+
+With Chrome installed, run these commands from this folder:
+
+```sh
+npm --prefix ../.. install
+npm --prefix ../.. run build
+npm install --install-links
+npm run test:ct
+```
