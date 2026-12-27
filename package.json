@@ -1,6 +1,6 @@
 {
   "name": "@wassert/cypress-cucumber-ct",
-  "version": "0.1.13",
+  "version": "0.1.14",
   "description": "Cucumber BDD integration for Cypress Component Testing with Vite. Run Gherkin feature files with React, Vue, Svelte, and Stencil.",
   "type": "module",
   "main": "./dist/index.cjs",
