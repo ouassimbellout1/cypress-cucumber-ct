@@ -64,6 +64,9 @@ jobs:
             (
               cd "examples/$framework"
               npm ci --install-links --ignore-scripts
+              if [ "$framework" = stencil ]; then
+                npm run build
+              fi
               if [ "$framework" = angular ]; then
                 node_modules/.bin/tsc --noEmit -p tsconfig.json
               else
