@@ -4,6 +4,11 @@ Feature: Button component
     When I click the button
     Then the count is 5
 
+  Scenario: Each test starts with a clean component root
+    Given the component root is empty
+    When the button is mounted
+    Then the count is 4
+
   Scenario: Pass strings to the React adapter
     Given I mount markup as React text
     Then the markup is displayed as text

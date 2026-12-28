@@ -1,6 +1,8 @@
 # Svelte example
 
-The scenario mounts Button.svelte with an initial count of 4, checks the component and clicks the button to reach 5.
+The first scenario mounts Button.svelte with an initial count of 4, checks the component and clicks the button to reach 5.
+
+A separate scenario verifies an empty component root before remounting. The mount step also checks the active named adapter.
 
 [Scenario](./cypress/component/button.feature) · [Step definitions](./cypress/support/step_definitions/button.steps.ts)
 

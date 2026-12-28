@@ -1,12 +1,4 @@
 import { mount } from 'cypress/vue';
-import { registerMount } from '@wassert/cypress-cucumber-ct/mount';
+import { registerVueAdapter } from '@wassert/cypress-cucumber-ct/vue';
 
-registerMount(mount);
-
-declare global {
-  namespace Cypress {
-    interface Chainable {
-      mount: typeof mount;
-    }
-  }
-}
+registerVueAdapter(mount);

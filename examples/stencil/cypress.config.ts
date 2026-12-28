@@ -1,9 +1,5 @@
 import { defineConfig } from 'cypress';
-import {
-  createLogger,
-  defineConfig as defineViteConfig,
-  type LogOptions,
-} from 'vite';
+import { defineConfig as defineViteConfig } from 'vite';
 import {
   addCucumberPreprocessorPlugin,
   afterRunHandler,
@@ -11,20 +7,6 @@ import {
 import { createCucumberFeaturePlugin } from '@wassert/cypress-cucumber-ct';
 
 let cucumberConfig: Cypress.PluginConfigOptions | undefined;
-const componentViteLogger = createLogger();
-const originalViteWarn = componentViteLogger.warn.bind(componentViteLogger);
-
-componentViteLogger.warn = (message: string, options?: LogOptions): void => {
-  if (
-    message.includes(
-      'cypress-cucumber-preprocessor: Unable to find source mapping URL within the response.',
-    )
-  ) {
-    return;
-  }
-
-  originalViteWarn(message, options);
-};
 
 export default defineConfig({
   component: {
@@ -40,6 +22,8 @@ export default defineConfig({
 
       return config;
     },
+    // Cypress 16.6 accepts the bare Vite devServer at runtime. Its built-in
+    // DevServerConfigOptions type requires a framework name.
     devServer: {
       bundler: 'vite',
       viteConfig: async () => {
@@ -48,11 +32,12 @@ export default defineConfig({
         }
 
         return defineViteConfig({
-          customLogger: componentViteLogger,
+          // Exercise the freshly built local package on every run.
+          optimizeDeps: { exclude: ['@wassert/cypress-cucumber-ct/stencil'] },
           plugins: [createCucumberFeaturePlugin(cucumberConfig)],
         });
       },
-    } as any,
+    } as unknown as Cypress.DevServerConfigOptions,
     specPattern: 'cypress/component/**/*.feature',
     supportFile: 'cypress/support/component.ts',
   },

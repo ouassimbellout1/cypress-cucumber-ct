@@ -1,12 +1,4 @@
 import { mount } from 'cypress/svelte';
-import { registerMount } from '@wassert/cypress-cucumber-ct/mount';
+import { registerSvelteAdapter } from '@wassert/cypress-cucumber-ct/svelte';
 
-registerMount(mount);
-
-declare global {
-  namespace Cypress {
-    interface Chainable {
-      mount: typeof mount;
-    }
-  }
-}
+registerSvelteAdapter(mount);

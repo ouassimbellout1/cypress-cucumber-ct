@@ -1,16 +1,10 @@
 import { defineConfig } from 'cypress';
-import { createLogger, defineConfig as defineViteConfig, type LogOptions } from 'vite';
+import { defineConfig as defineViteConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { addCucumberPreprocessorPlugin, afterRunHandler } from '@badeball/cypress-cucumber-preprocessor';
 import { createCucumberFeaturePlugin } from '@wassert/cypress-cucumber-ct';
 
 let cucumberConfig: Cypress.PluginConfigOptions | undefined;
-const componentViteLogger = createLogger();
-const originalViteWarn = componentViteLogger.warn.bind(componentViteLogger);
-componentViteLogger.warn = (message: string, options?: LogOptions): void => {
-  if (message.includes('cypress-cucumber-preprocessor: Unable to find source mapping URL within the response.')) return;
-  originalViteWarn(message, options);
-};
 
 export default defineConfig({
   component: {
@@ -25,7 +19,11 @@ export default defineConfig({
       bundler: 'vite',
       viteConfig: async () => {
         if (!cucumberConfig) throw new Error('Cucumber configuration was not initialized.');
-        return defineViteConfig({ customLogger: componentViteLogger, plugins: [react(), createCucumberFeaturePlugin(cucumberConfig)] });
+        return defineViteConfig({
+          // Exercise the freshly built local package on every run.
+          optimizeDeps: { exclude: ['@wassert/cypress-cucumber-ct/react'] },
+          plugins: [react(), createCucumberFeaturePlugin(cucumberConfig)],
+        });
       },
     },
     specPattern: 'cypress/component/**/*.feature',

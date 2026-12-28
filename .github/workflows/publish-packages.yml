@@ -4,10 +4,12 @@ on:
   push:
     branches: ['main']
   pull_request:
-    paths:
-      - '**'
-      - '.github/workflows/publish-packages.yml'
   workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the validated current package version to npm
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -18,7 +20,6 @@ concurrency:
 
 jobs:
   validate:
-    if: github.event_name != 'push' || !startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -30,37 +31,56 @@ jobs:
           node-version: 24
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci --ignore-scripts
 
-      - name: Build package
-        run: npm run build
-
-      - name: Verify npm tarball
+      - name: Check types and unit tests
         run: |
-          npm pack --dry-run --json > pack.json
-          node -e "
-            const fs = require('node:fs');
-            const output = JSON.parse(fs.readFileSync('pack.json', 'utf8'));
-            const pack = Array.isArray(output) ? output[0] : output[Object.keys(output)[0]];
-            if (!pack) throw new Error('npm pack returned no package metadata.');
-            const files = new Set(pack.files.map((file) => file.path));
-            for (const expected of ['package.json', 'README.md', 'dist/index.js', 'dist/index.d.ts']) {
-              if (!files.has(expected)) throw new Error('Missing published file: ' + expected);
-            }
-          "
-          rm pack.json
+          npm run typecheck
+          npm run test:unit
+
+      - name: Validate packed package in an isolated consumer
+        run: npm run test:package
+
+      - name: Install Cypress binary
+        run: npm exec -- cypress install
+
+      - name: HTML, hybrid resolution and Cucumber reports
+        run: npm run test:ct:html
+
+      - name: Single-tab spec isolation
+        run: |
+          npm exec -- cypress run --component --project tests/integration/html --browser chrome --config experimentalSingleTabRunMode=true
+          node tests/integration/html/verify-cucumber-report.mjs
+
+      - name: Custom renderer
+        run: |
+          node_modules/.bin/tsc -p examples/custom/tsconfig.json
+          npm run test:ct:custom -- --expose messagesEnabled=true,messagesOutput=dist/cucumber-messages.ndjson,jsonEnabled=true,jsonOutput=dist/cucumber-report.json
+          node tests/integration/verify-example-report.mjs custom
+
+      - name: Framework examples using the packed local package
+        run: |
+          for framework in stencil react vue svelte angular; do
+            (
+              cd "examples/$framework"
+              npm ci --install-links --ignore-scripts
+              if [ "$framework" = angular ]; then
+                node_modules/.bin/tsc --noEmit -p tsconfig.json
+              else
+                ../../node_modules/.bin/tsc --noEmit -p tsconfig.json
+              fi
+              npm run test:ct -- --expose messagesEnabled=true,messagesOutput=dist/cucumber-messages.ndjson,jsonEnabled=true,jsonOutput=dist/cucumber-report.json
+            )
+            node tests/integration/verify-example-report.mjs "$framework"
+          done
 
   publish:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
     needs: validate
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          fetch-depth: 2
 
       - name: Setup Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
@@ -69,28 +89,7 @@ jobs:
           registry-url: https://registry.npmjs.org
 
       - name: Install dependencies
-        run: npm install
-
-      - name: Bump version if already published
-        run: |
-          package_name="$(node -p "require('./package.json').name")"
-          package_version="$(node -p "require('./package.json').version")"
-          if npm view "${package_name}@${package_version}" version --json >/dev/null 2>&1; then
-            npm version patch --no-git-tag-version
-          fi
-
-      - name: Build package
-        run: npm run build
-
-      - name: Commit automatic version bump
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if ! git diff --quiet -- package.json; then
-            git add package.json
-            git commit -m "chore: bump npm package version [skip ci]"
-            git push origin HEAD:main
-          fi
+        run: npm ci --ignore-scripts
 
       - name: Publish package
         env:

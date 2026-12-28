@@ -3,3 +3,8 @@ Feature: Button component
     Given the button is mounted
     When I click the button
     Then the count is 5
+
+  Scenario: Each test starts with a clean component root
+    Given the component root is empty
+    When the button is mounted
+    Then the count is 4

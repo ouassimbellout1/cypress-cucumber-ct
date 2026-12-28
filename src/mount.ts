@@ -1,11 +1,21 @@
-function mountHtml(html: string): Cypress.Chainable<JQuery<HTMLElement>> {
-  if (typeof html !== 'string') {
-    throw new TypeError('Expected an HTML string. Use registerMount(adapter) to mount components.');
-  }
-  return cy.get('[data-cy-root]').then(($root) => {
-    $root[0]!.innerHTML = html;
-    return $root;
-  });
+import { installMount } from './core/mount-command.js';
+import type { MountAdapter, MountConfig } from './core/mount-types.js';
+
+export type { BuiltInFramework, MountAdapter, MountConfig } from './core/mount-types.js';
+
+/** Select a renderer. Resolution is deferred until the adapter is queried or mounted. */
+export function configureMount(config: MountConfig = {}): void {
+  installMount(Cypress).configure(config);
+}
+
+/** Register a named renderer with the current Cypress command context. */
+export function registerMountAdapter<Args extends unknown[], Result>(adapter: MountAdapter<Args, Result>): void {
+  installMount(Cypress).registry.register(adapter);
+}
+
+/** Return the selected renderer, including the built-in HTML fallback. */
+export function getActiveMountAdapter(): MountAdapter {
+  return installMount(Cypress).getActiveAdapter();
 }
 
 export function registerMount<Args extends unknown[], Result>(
@@ -15,11 +25,7 @@ export function registerMount(): void;
 export function registerMount<Args extends unknown[], Result>(
   adapter?: (...args: Args) => Result,
 ): void {
-  Cypress.Commands.add('mountHtml', mountHtml);
-  // The consuming support file declares cy.mount with its own adapter signature.
-  const mount = adapter ?? mountHtml;
-  const commands: { add(name: 'mount', fn: typeof mount): void } = Cypress.Commands;
-  commands.add('mount', mount);
+  installMount(Cypress).useLegacyMount(adapter);
 }
 
 declare global {
