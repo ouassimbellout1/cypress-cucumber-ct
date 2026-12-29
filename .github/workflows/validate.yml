@@ -1,0 +1,182 @@
+name: Validate package and examples
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build package and framework examples
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        framework: [stencil, react, vue, svelte, angular]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            examples/${{ matrix.framework }}/package-lock.json
+
+      - name: Install root dependencies and build package
+        run: |
+          npm ci --ignore-scripts
+          npm run build
+
+      - name: Install framework dependencies
+        working-directory: examples/${{ matrix.framework }}
+        run: npm ci --install-links --ignore-scripts
+
+      - name: Build framework example
+        working-directory: examples/${{ matrix.framework }}
+        run: |
+          if [ "${{ matrix.framework }}" = "angular" ]; then
+            node_modules/.bin/tsc --noEmit -p tsconfig.json
+          else
+            npm run build:components
+          fi
+
+  core:
+    name: Types, unit tests and package
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Check types and unit tests
+        run: |
+          npm run typecheck
+          npm run test:unit
+
+      - name: Validate packed package in an isolated consumer
+        run: npm run test:package
+
+  html:
+    name: HTML component tests and single-tab isolation
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Install Cypress binary
+        run: npm exec -- cypress install
+
+      - name: HTML, hybrid resolution and Cucumber reports
+        run: npm run test:ct:html
+
+      - name: Single-tab spec isolation
+        run: |
+          npm exec -- cypress run --component --project tests/integration/html --browser chrome --config experimentalSingleTabRunMode=true
+          node tests/integration/html/verify-cucumber-report.mjs
+
+  custom:
+    name: Custom renderer
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Install Cypress binary
+        run: npm exec -- cypress install
+
+      - name: Typecheck and run custom renderer
+        run: |
+          node_modules/.bin/tsc -p examples/custom/tsconfig.json
+          npm run test:ct:custom -- --expose messagesEnabled=true,messagesOutput=dist/cucumber-messages.ndjson,jsonEnabled=true,jsonOutput=dist/cucumber-report.json
+          node tests/integration/verify-example-report.mjs custom
+
+  frameworks:
+    name: ${{ matrix.framework }} example
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        framework: [stencil, react, vue, svelte, angular]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            examples/${{ matrix.framework }}/package-lock.json
+
+      - name: Install root dependencies and build package
+        run: |
+          npm ci --ignore-scripts
+          npm run build
+
+      - name: Install framework dependencies
+        working-directory: examples/${{ matrix.framework }}
+        run: npm ci --install-links --ignore-scripts
+
+      - name: Install Cypress binary
+        working-directory: examples/${{ matrix.framework }}
+        run: npm exec -- cypress install
+
+      - name: Build Stencil custom elements
+        if: matrix.framework == 'stencil'
+        working-directory: examples/stencil
+        run: npm exec -- stencil build
+
+      - name: Typecheck framework example
+        working-directory: examples/${{ matrix.framework }}
+        run: |
+          if [ "${{ matrix.framework }}" = "angular" ]; then
+            node_modules/.bin/tsc --noEmit -p tsconfig.json
+          else
+            ../../node_modules/.bin/tsc --noEmit -p tsconfig.json
+          fi
+
+      - name: Run component tests and verify Cucumber report
+        working-directory: examples/${{ matrix.framework }}
+        run: |
+          npm run test:ct -- --expose messagesEnabled=true,messagesOutput=dist/cucumber-messages.ndjson,jsonEnabled=true,jsonOutput=dist/cucumber-report.json
+          node ../../tests/integration/verify-example-report.mjs "${{ matrix.framework }}"
