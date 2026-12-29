@@ -123,6 +123,7 @@ jobs:
 
       - name: Typecheck and run custom renderer
         run: |
+          npm run build
           node_modules/.bin/tsc -p examples/custom/tsconfig.json
           npm run test:ct:custom -- --expose messagesEnabled=true,messagesOutput=dist/cucumber-messages.ndjson,jsonEnabled=true,jsonOutput=dist/cucumber-report.json
           node tests/integration/verify-example-report.mjs custom
