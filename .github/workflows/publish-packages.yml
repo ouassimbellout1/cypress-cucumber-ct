@@ -139,11 +139,15 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: npm publish --access public
 
-      - name: Commit and push version bump
+      - name: Commit version bump when needed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           git add package.json package-lock.json
-          git commit -m "chore(release): bump package version [skip ci]"
-          git push origin HEAD:main
+          if git diff --cached --quiet; then
+            echo "Package version is already committed; no version bump commit is needed."
+          else
+            git commit -m "chore(release): bump package version [skip ci]"
+            git push origin HEAD:main
+          fi

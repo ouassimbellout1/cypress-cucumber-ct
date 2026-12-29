@@ -182,7 +182,7 @@ On every push to `main`, GitHub Actions runs validation and then publishes to np
 
 Other commit types such as `docs:`, `chore:` and `refactor:` produce a patch. A push containing multiple commits uses the highest applicable increment: major, then minor, then patch. Use Conventional Commit prefixes so the workflow can choose the intended version.
 
-Maintainers can also start the workflow manually from the `main` branch, enable `publish`, and choose `patch`, `minor` or `major`. A `package.json` version newer than npm takes precedence over that selection. The workflow updates `package.json` and `package-lock.json` after publication. It publishes to npm; it does not create a GitHub Release or tag. The repository needs an `NPM_TOKEN` Actions secret and must allow the GitHub Actions bot to push the version update to `main`.
+Maintainers can also start the workflow manually from the `main` branch, enable `publish`, and choose `patch`, `minor` or `major`. A `package.json` version newer than npm takes precedence over that selection. The workflow commits a version bump after publication when it changed `package.json` or `package-lock.json`. It publishes to npm; it does not create a GitHub Release or tag. The repository needs an `NPM_TOKEN` Actions secret and must allow the GitHub Actions bot to push the version update to `main`.
 
 ## Documentation
 
