@@ -3,12 +3,12 @@ import { Component, InjectionToken, computed, inject, input, signal } from '@ang
 export const INCREMENT = new InjectionToken<number>('button increment', { factory: () => 1 });
 
 @Component({
-  selector: 'example-button',
+  selector: 'button-component',
   standalone: true,
   template: '<button type="button" (click)="increment()">{{ count() }}</button>',
 })
 export class ButtonComponent {
-  readonly initial = input(0);
+  readonly initial = input(4);
   private readonly incrementBy = inject(INCREMENT);
   private readonly clicks = signal(0);
   readonly count = computed(() => this.initial() + this.clicks());

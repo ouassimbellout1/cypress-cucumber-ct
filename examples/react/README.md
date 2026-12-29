@@ -1,6 +1,6 @@
 # React example
 
-The scenarios verify that clicking Button increments its count from 4 to 5, that the React adapter renders a string as text, and that `cy.mountHtml()` renders raw markup.
+The scenarios register Button as the `<button-component>` Custom Element and mount it with `cy.mount('<button-component></button-component>')`. They also verify that the React adapter renders an ordinary string as text and that `cy.mountHtml()` renders raw markup.
 
 A separate scenario verifies an empty component root before remounting. The mount step also checks the active named adapter.
 

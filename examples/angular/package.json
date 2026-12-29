@@ -11,6 +11,7 @@
     "@angular/compiler": "21.2.28",
     "@angular/compiler-cli": "21.2.28",
     "@angular/core": "21.2.28",
+    "@angular/elements": "^21.2.28",
     "@angular/platform-browser": "21.2.28",
     "@badeball/cypress-cucumber-preprocessor": "28.0.1",
     "@wassert/cypress-cucumber-ct": "file:../..",

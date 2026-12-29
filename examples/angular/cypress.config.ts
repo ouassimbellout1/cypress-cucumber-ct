@@ -6,6 +6,12 @@ const require = createRequire(import.meta.url);
 let cucumberConfig: Cypress.PluginConfigOptions | undefined;
 
 export default defineConfig({
+  expose: {
+    messagesEnabled: true,
+    messagesOutput: 'dist/cucumber-messages.ndjson',
+    jsonEnabled: true,
+    jsonOutput: 'dist/cucumber-report.json',
+  },
   component: {
     async setupNodeEvents(on, config) {
       await addCucumberPreprocessorPlugin(on, config, { omitAfterRunHandler: true });

@@ -18,7 +18,8 @@
 - Specialized legacy registration helpers remain available, retain HTML-string routing, and are documented as deprecated.
 - Registered adapter names must be unique per spec. Ambiguous automatic selection requires explicit configuration.
 - Angular is validated with its official Webpack devServer and Badeball Webpack loader. Framework dependencies remain in the consumer projects.
-- CI now runs unit tests, the packed consumer, Cypress integration, examples and report checks. Publication is an explicit manual workflow action.
+- CI runs unit tests, the packed consumer, Cypress integration, framework examples and report checks before publishing. A successful push to `main` publishes automatically; `workflow_dispatch` can request publication manually.
+- A package version set ahead of the latest npm version is published as requested. Otherwise, Conventional Commit messages select a major, minor or patch increment; manual releases can choose the increment in `workflow_dispatch`.
 
 ### Known limitations
 

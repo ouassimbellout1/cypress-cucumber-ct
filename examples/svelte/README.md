@@ -1,6 +1,6 @@
 # Svelte example
 
-The first scenario mounts Button.svelte with an initial count of 4, checks the component and clicks the button to reach 5.
+The example compiles Button.svelte as the `<button-component>` Custom Element. Its step mounts the element with `cy.mount('<button-component></button-component>')`, then clicks the button to reach 5.
 
 A separate scenario verifies an empty component root before remounting. The mount step also checks the active named adapter.
 

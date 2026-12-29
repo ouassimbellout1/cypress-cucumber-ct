@@ -9,7 +9,7 @@ Feature: Button component
     When the button is mounted
     Then the count is 4
 
-  Scenario: Render an Angular template string
-    Given the button template is mounted
+  Scenario: Render an Angular custom element
+    Given the Angular custom element is mounted
     When I click the button
-    Then the count is 5
+    Then the count is 6

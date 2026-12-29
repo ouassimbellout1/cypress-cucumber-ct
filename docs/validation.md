@@ -1,4 +1,4 @@
-# Validation report — Universal Mount 0.1.15 (unreleased changes)
+# Validation report — Universal Mount 0.2.0 (pending release)
 
 Validation was performed with the locally installed Cypress 16.6.0, Chrome 159 (headless), Node 26.15.0, TypeScript 7.1.2, Vite 8.4.5, esbuild 0.28.2 and Badeball 28.0.1. TypeScript 5.9.3 was also used for the isolated Angular example and the package consumer.
 
@@ -20,7 +20,7 @@ Validation was performed with the locally installed Cypress 16.6.0, Chrome 159 (
 | Cucumber JSON/NDJSON reports for HTML and all examples | 18 scenarios and 34 mapped step definitions checked |
 | npm pack and isolated package installation | Package contents, runtime entries and types verified |
 
-That is 20 unit tests and 28 browser scenarios/tests, with additional repeat executions in single-tab run mode and open mode. The framework examples were reinstalled from their lockfiles with `--install-links`, then compiled and tested against the packaged local dependency. The existing dependency versions in the root, React, Vue, Svelte and Stencil lockfiles were preserved; their local package metadata was synchronized with version 0.1.15.
+That is 20 unit tests and 28 browser scenarios/tests, with additional repeat executions in single-tab run mode and open mode. The framework examples were reinstalled from their lockfiles with `--install-links`, then compiled and tested against the packaged local dependency.
 
 The isolated consumer installs the actual tarball without any of the framework runtimes. It checks the ESM and CommonJS entry points, the shared mount registry, and the browser bundle. Its TypeScript 5.9.3 tests verify Node16 ESM/CommonJS resolution and the browser condition under Bundler resolution. The package ships `.d.ts` and `.d.cts` files associated with their conditional exports.
 
@@ -40,8 +40,9 @@ Each framework example has its own installation and test commands in its README.
 
 ## Limitations
 
-- Angular is verified with Angular 21.2.28, Angular DevKit 21.2.34 and Webpack 5.112.0 using the official Angular Cypress renderer and Badeball's Webpack loader. Cypress's official Angular Component Testing configuration uses Webpack.
-- Svelte's official Cypress integration remains alpha. Its native renderer logs `lifecycle_double_unmount` during consecutive tests; the tested scenarios and cleanup assertions pass.
+- React, Vue, Svelte and Angular's example steps all mount `<button-component></button-component>`. Each framework renders its own Custom Element; the adapters route that markup through the HTML renderer. Stencil uses its generated Custom Element directly.
+- Angular is verified with Angular Elements 21.2.28, Angular DevKit 21.2.34 and Webpack 5.112.0 using the official Angular Cypress devServer and Badeball's Webpack loader. Cypress's official Angular Component Testing configuration uses Webpack.
+- Svelte's official Cypress integration remains alpha. The example compiles its component as a Custom Element and its scenarios pass.
 - Vite may warn about missing original source content in source maps shipped by third-party dependencies. The Cucumber reports were checked for the original application step files and exact lines.
 - Native renderer overloads can depend on the selected framework. Projects needing the exact renderer signature declare `cy.mount` in their support file through the generic Core API. Framework disposal is governed by the adapter when changing renderers inside a test.
-- The package version remains 0.1.15. Publication requires the maintainer to choose a version and explicitly start the publication workflow. No npm publication or repository push was performed during validation.
+- The package version is prepared as 0.2.0. After validation, a push to `main` publishes it to npm and commits the matching version update. No npm publication or repository push was performed during validation.

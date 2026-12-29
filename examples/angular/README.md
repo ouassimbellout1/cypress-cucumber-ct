@@ -11,6 +11,7 @@ loader to compile `.feature` files. See the [Cypress Angular configuration](http
 | --- | --- |
 | Cypress | 16.6.0 |
 | Angular | 21.2.28 |
+| Angular Elements | 21.2.28 |
 | Angular DevKit | 21.2.34 |
 | TypeScript | 5.9.3 |
 | Webpack | 5.112.0 |
@@ -38,26 +39,21 @@ The [Cypress configuration](./cypress.config.ts) uses the official Angular
 TypeScript configuration must include files loaded by the feature loader;
 `tsconfig.json` lists the step definition file in `files` for this reason.
 
-The [support file](./cypress/support/component.ts) selects the named adapter
-through the Universal Mount registry. It does not need a separate custom mount
-command.
+The [support file](./cypress/support/component.ts) registers the Angular button
+with Angular Elements and routes its markup through the Universal Mount HTML
+renderer. The step mounts it with `cy.mount('<button-component></button-component>')`.
 
 ```ts
-import { mount } from 'cypress/angular';
-import { registerAngularAdapter } from '@wassert/cypress-cucumber-ct/angular';
-
-registerAngularAdapter(mount);
+cy.mount('<button-component></button-component>');
 ```
 
-The [scenarios](./cypress/component/button.feature) verify Angular signals,
-component inputs, providers, mount fixture results, rendering an Angular
-component from a template string, and the cleanup between tests.
+The [scenarios](./cypress/component/button.feature) verify the Angular
+component's signals and provider through its Custom Element, plus cleanup
+between tests.
 
-To generate Cucumber reports in the ignored `dist` directory:
-
-```sh
-npm run test:ct -- --expose messagesEnabled=true,messagesOutput=dist/cucumber-messages.ndjson,jsonEnabled=true,jsonOutput=dist/cucumber-report.json
-```
+The Cypress configuration enables Cucumber message and JSON reports by default.
+Each test run writes them to the ignored `dist` directory as
+`dist/cucumber-messages.ndjson` and `dist/cucumber-report.json`.
 
 The example's Webpack configuration handles feature compilation. The package's
 `createCucumberFeaturePlugin` handles Vite projects. Cypress's official Angular

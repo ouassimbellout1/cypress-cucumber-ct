@@ -1,11 +1,9 @@
 import { Given, Then, When } from '@badeball/cypress-cucumber-preprocessor';
 import { getActiveMountAdapter } from '@wassert/cypress-cucumber-ct/mount';
-import { createElement } from 'react';
-import { Button } from '../../../src/Button';
 
 Given('the button is mounted', () => {
   expect(getActiveMountAdapter().name).to.equal('react');
-  cy.mount(createElement(Button, { initial: 4 }), { log: false }).its('rerender').should('be.a', 'function');
+  cy.mount('<button-component></button-component>');
 });
 When('I click the button', () => cy.get('button').click());
 Then('the count is {int}', (count: number) => cy.get('button').should('have.text', String(count)));

@@ -24,7 +24,7 @@ export default defineConfig({
           // Exercise the freshly built local package on every run.
           optimizeDeps: { exclude: ['@wassert/cypress-cucumber-ct/svelte'] },
           resolve: { alias: { '@components': fileURLToPath(new URL('./src', import.meta.url)) } },
-          plugins: [svelte(), createCucumberFeaturePlugin(cucumberConfig)],
+          plugins: [svelte({ compilerOptions: { customElement: true } }), createCucumberFeaturePlugin(cucumberConfig)],
         });
       },
     },
